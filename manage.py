@@ -3,10 +3,19 @@
 import os
 import sys
 
+from bufete.settings import dev_mode
+
 
 def main():
     """Run administrative tasks."""
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'bufete.settings')
+
+    setting_module = "bufete.settings.produc"
+
+    if dev_mode:
+      setting_module = "bufete.settings.local"
+
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', setting_module)
+
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:

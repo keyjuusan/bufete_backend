@@ -1,0 +1,16 @@
+// Project-local debug tasks
+//
+// For more documentation on how to configure debug tasks,
+// see: https://zed.dev/docs/debugger
+[
+  {
+    "label": "Django run server",
+    "adapter": "Debugpy",
+    "request": "launch",
+    "program": "${ZED_WORKTREE_ROOT}/manage.py",
+    "python": "${ZED_WORKTREE_ROOT}/.venv/bin/python",
+    "args": ["runserver"],
+    "django": true,
+    "justMyCode": true,
+  },
+]
