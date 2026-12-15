@@ -1,8 +1,10 @@
 import os
 
-from django.conf import settings
-from django.core.management.commands.runserver import Command as BaseRunserverCommand
 import MySQLdb
+from django.conf import settings
+from django.contrib.staticfiles.management.commands.runserver import (
+  Command as BaseRunserverCommand,
+)
 
 
 class Command(BaseRunserverCommand):
