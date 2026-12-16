@@ -1,5 +1,7 @@
 from rest_framework import viewsets
 
+from core.models import Persona
+from core.serializers import PersonaSerializer
 from usuarios.permissions import PermisosDeModeloEstrictos
 
 
@@ -20,3 +22,7 @@ class ModeloBaseViewSet(viewsets.ModelViewSet):
         instance.is_active = False
         instance.modificado_por = self.request.user
         instance.save()
+
+class PersonasViewSet(ModeloBaseViewSet):
+  queryset = Persona.objects.all()
+  serializer_class = PersonaSerializer
