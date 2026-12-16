@@ -16,3 +16,12 @@ dependencies = [
 
 [tool.uv]
 package = false
+
+[tool.ruff.lint]
+ignore = ["RUF012","I001"]
+
+[dependency-groups]
+dev = [
+    "django-extensions>=4.1",
+    "werkzeug>=3.1.9",
+]
